@@ -1,5 +1,9 @@
 # Photo Portfolio Website
 
+[![Vite](https://img.shields.io/badge/built%20with-Vite-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/framework-React-61dafb?logo=react&logoColor=white)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/language-TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
 A responsive photography portfolio built with React, TypeScript, Vite, Tailwind CSS, and React Router.
 
 ## Project Overview
@@ -87,6 +91,23 @@ VITE_EMAILJS_PUBLIC_KEY=public_xxx
 ```
 
 4. Restart the dev server.
+
+## Deployment
+
+This project is optimized for static hosting and works well with modern deployment platforms.
+
+Recommended providers:
+
+- **Vercel** — automatic Git-based deployment
+- **Netlify** — continuous deployment and easy CI/CD setup
+- **Cloudflare Pages** — fast edge delivery for frontend apps
+
+Build settings:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+If using EmailJS, configure the same environment variables in the deployment platform.
 
 ### Notes
 
