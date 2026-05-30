@@ -1,25 +1,15 @@
 
 
 import { useEffect, useRef, useState } from "react"
-import { useLocation } from "react-router-dom"
 import emailjs from "@emailjs/browser"
 
 const Contact = () => {
-  const location = useLocation()
 
   const formRef = useRef<HTMLFormElement | null>(null)
   const [sending, setSending] = useState(false)
   const [resultMessage, setResultMessage] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!location.hash) return
-    const id = location.hash.replace("#", "")
-    const el = document.getElementById(id)
-    if (el) {
-      // small timeout to ensure element is mounted
-      setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 50)
-    }
-  }, [location.hash])
+
 
   useEffect(() => {
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY

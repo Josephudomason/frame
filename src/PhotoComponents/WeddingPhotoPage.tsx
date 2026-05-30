@@ -1,5 +1,5 @@
 import { motion } from "framer-motion"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
 import { getPhotoCategoryBySlug } from "../Components/link"
 
@@ -8,21 +8,20 @@ const WeddingPhotoPage = () => {
   const category = categorySlug ? getPhotoCategoryBySlug(categorySlug) : undefined
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(-1)
 
-  if (!category) {
-    return <Navigate to="/gallery" replace />
-  }
-
-  const currentPhoto = selectedPhotoIndex >= 0 ? category.photos[selectedPhotoIndex] : undefined
   const showViewer = selectedPhotoIndex >= 0
 
   const openViewer = (index: number) => setSelectedPhotoIndex(index)
   const closeViewer = () => setSelectedPhotoIndex(-1)
-  const showNext = () =>
+  const showNext = useCallback(() => {
+    if (!category) return
     setSelectedPhotoIndex((index) => (index + 1) % category.photos.length)
-  const showPrevious = () =>
+  }, [category])
+  const showPrevious = useCallback(() => {
+    if (!category) return
     setSelectedPhotoIndex((index) =>
       index <= 0 ? category.photos.length - 1 : index - 1
     )
+  }, [category])
 
   useEffect(() => {
     if (!showViewer) return
@@ -43,7 +42,13 @@ const WeddingPhotoPage = () => {
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [showViewer])
+  }, [showNext, showPrevious, showViewer])
+
+  if (!category) {
+    return <Navigate to="/gallery" replace />
+  }
+
+  const currentPhoto = selectedPhotoIndex >= 0 ? category.photos[selectedPhotoIndex] : undefined
 
   return (
     <section className="min-h-screen bg-black py-24">
@@ -134,7 +139,7 @@ const WeddingPhotoPage = () => {
                   className="absolute left-4 z-10 rounded-full bg-white/10 px-3 py-2 text-3xl font-bold text-white transition hover:bg-white/20"
                   aria-label="Previous image"
                 >
-                  ‹
+                  &lsaquo;
                 </button>
 
                 <img
@@ -149,7 +154,7 @@ const WeddingPhotoPage = () => {
                   className="absolute right-4 z-10 rounded-full bg-white/10 px-3 py-2 text-3xl font-bold text-white transition hover:bg-white/20"
                   aria-label="Next image"
                 >
-                  ›
+                  &rsaquo;
                 </button>
               </div>
             </div>

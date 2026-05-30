@@ -42,12 +42,7 @@ const Nav = () => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              to="/contact#contact-form"
-              className="hidden sm:inline-flex rounded-full bg-black px-5 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:text-white"
-            >
-              Book Session
-            </Link>
+
 
             <button
               type="button"
@@ -83,14 +78,7 @@ const Nav = () => {
                     {item.label}
                   </NavLink>
                 ))}
-                <Link
-                  to="/contact#contact-form"
-                  onClick={() => setIsOpen(false)}
-                  className="rounded-2xl bg-black px-4 py-3 text-center text-sm 
-                  overflow-hidden font-semibold uppercase tracking-[0.2em] text-white transition hover:border-2 hover:border-white"
-                >
-                  Book Session
-                </Link>
+
               </div>
             </motion.nav>
           )}
